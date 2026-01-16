@@ -6,12 +6,13 @@ import org.jfree.chart.JFreeChart;
 import org.jfree.data.xy.XYSeries;
 import org.jfree.data.xy.XYSeriesCollection;
 import software.ulpgc.kata5.architecture.io.Store;
-import software.ulpgc.kata5.architecture.io.viewmodel.Histogram;
+import software.ulpgc.kata5.architecture.model.*;
+import software.ulpgc.kata5.architecture.viewmodel.*;
+
 
 import javax.swing.*;
 import java.awt.*;
 import java.util.stream.Stream;
-import software.ulpgc.kata5.architecture.io.model.Movie;
 public class Desktop extends JFrame {
     private  final Store store;
 
@@ -23,13 +24,22 @@ public class Desktop extends JFrame {
         this.setLocationRelativeTo(null);
     }
 
-    public static Desktop create(){
-        return new Desktop();
+    public static Desktop create(Store store){
+        return new Desktop(store);
     }
 
-    public Desktop display(Histogram histogram){
-        this.getContentPane().add(chartPanelWith(histogram));
+    public Desktop display(){
+        this.getContentPane().add(chartPanelWith(histogram()));
         return this;
+    }
+    public Histogram histogram(){
+        return HistogramBuilder
+                .with(movies(store))
+                .title("Movies per year")
+                .x("Year")
+                .y("Count")
+                .legend("Movies")
+                .use(Movie::year);
     }
 
     private ChartPanel chartPanelWith(Histogram histogram) {

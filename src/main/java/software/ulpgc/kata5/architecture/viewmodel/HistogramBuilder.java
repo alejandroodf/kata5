@@ -1,11 +1,12 @@
-package software.ulpgc.kata5.architecture.io.viewmodel;
+package software.ulpgc.kata5.architecture.viewmodel;
 
-import software.ulpgc.kata5.architecture.io.model.Movie;
+import software.ulpgc.kata5.architecture.model.Movie;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Stream;
+
 
 public class HistogramBuilder {
     private final Stream<Movie> movies;
