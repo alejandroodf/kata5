@@ -1,6 +1,6 @@
 package software.ulpgc.kata5.application;
 
-import software.ulpgc.kata5.architecture.io.model.Movie;
+import software.ulpgc.kata5.architecture.model.Movie;
 
 public class MovieDeserializer {
     public static Movie fromTsv(String s){

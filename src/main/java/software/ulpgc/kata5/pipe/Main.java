@@ -6,7 +6,7 @@ import software.ulpgc.kata5.application.RemoteStore;
 
 public class Main {
     public static void main(String[] args){
-        Desktop.create(new RemoteStore(MovieDeserializer::fromTsv))
+        Desktop.create(new RemoteStore(s -> MovieDeserializer.fromTsv(s)))
                 .display()
                 .setVisible(true);
     }

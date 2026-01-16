@@ -1,11 +1,12 @@
 package software.ulpgc.kata5.application;
 
 import software.ulpgc.kata5.architecture.io.Store;
-import software.ulpgc.kata5.architecture.io.model.Movie;
+import software.ulpgc.kata5.architecture.model.Movie;
 
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.Objects;
 import java.util.stream.Stream;
 
 public class DatabaseStore implements Store {
@@ -16,8 +17,16 @@ public class DatabaseStore implements Store {
     }
 
     @Override
-    public Stream<Movie> movies(){
-        return moviesIN(query());
+    public Stream<Movie> movies() {
+        try {
+            return moviesIn(query());
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    private Stream<Movie> moviesIn(ResultSet query){
+        return Stream.generate(()->movieIn(query)).takeWhile(Objects::nonNull);
     }
 
     private Movie movieIn(ResultSet rs){

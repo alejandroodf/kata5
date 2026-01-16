@@ -1,7 +1,7 @@
 package software.ulpgc.kata5.application;
 
 import software.ulpgc.kata5.architecture.io.Recorder;
-import software.ulpgc.kata5.architecture.io.model.Movie;
+import software.ulpgc.kata5.architecture.model.Movie;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -40,7 +40,7 @@ public class DatabaseRecorder implements Recorder {
     }
 
     private int count = 0;
-    private void record(software.ulpgc.kata5.architecture.io.model.Movie movie) {
+    private void record(Movie movie) {
         try {
             write(movie);
             flushIfNeeded();
@@ -60,7 +60,7 @@ public class DatabaseRecorder implements Recorder {
         return ++count % 10_000 == 0;
     }
 
-    private void write(software.ulpgc.kata5.architecture.io.model.Movie movie) throws SQLException {
+    private void write(software.ulpgc.kata5.architecture.model.Movie movie) throws SQLException {
         statement.setString(1, movie.title());
         statement.setInt(2, movie.year());
         statement.setInt(3, movie.duration());
